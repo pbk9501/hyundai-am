@@ -1,7 +1,15 @@
 $(document).ready(function(){
   // 변수 선언
   const body = "body";
-  let viewportW, viewportH;
+  const hd = "#hd-header";
+  const ft = "#hd-footer";
+  let bodyHeight = $(body).height(); // 바디 높이
+  let viewportW = window.innerWidth; // 화면 너비
+  let viewportH = window.innerHeight; // 화면 높이
+  let scTop = $(window).scrollTop(); // 화면이 스크롤되는 양
+  let hdHeight = $(hd).height(); // 헤더 높이
+  let ftHeight = $(ft).height(); // 푸터 높이
+  let ftTop = $(ft).offset().top;
   const mainMenu = ".depth1";
   const subMenu = ".depth2";
   let speed = 300;
@@ -15,31 +23,62 @@ $(document).ready(function(){
   const smMainMenu = ".sm-depth1 > a";
   const smSubMenu = ".sm-depth2";
 
-    // 반응형 구현
+    // 부드러운 스크롤
+  const lenis = new Lenis();
+  function raf(time) {
+    lenis.raf(time);
+    requestAnimationFrame(raf);
+  }
+
+  requestAnimationFrame(raf);
+
+  // 반응형 구현
   rwd();
   $(window).resize(function(){
     rwd();
     smReset();
+    bodyHeight = $(body).height(); //바디 높이 업데이트
+    hdHeight = $(hd).height(); //헤더 높이 업데이트
+    ftHeight = $(ft).height(); //푸터 높이 업데이트
+    // console.log(hdHeight);
+  });
+  $(window).scroll(function(){
+    scTop = $(window).scrollTop(); // 화면이 스크롤되는 양 업데이트
+    if(scTop > hdHeight){ //화면에서 헤더가 보이지 않을 정도로 문서가 스크롤되면
+      $(hd).addClass("fixed");
+    }else {
+      $(hd).removeClass("fixed");
+    }
+    // 푸터가 화면에 다 보일 때쯤 헤더 감추기
+  //   if(scTop > bodyHeight - viewportH - 100) {
+  //     $(hd).fadeOut(speed);
+  //   } else {
+  //     $(hd).fadeIn(speed);
+  //   }
   });
 
 
 
-
-  
-
-
+  // lang-btn 클릭 시 lang-list show
   // 언어선택 : 언어선택 버튼을 클릭하면 언어리스트가 슬라이드(토글) / $(타겟).click(함수);
   $(".lang-btn").click(function(){
+    // $(".lang-list").slideToggle(300);
     $(this).next().slideToggle(speed);
   });
-  // PC GNB구현 : depth1에 마우스가 진입하면 depth2가 슬라이드다운
+  // PC GNB 구현 : depth1에 마우스가 진입하면 depth2가 슬라이드다운
   $(mainMenu).mouseenter(function(){
-   $(this).children(subMenu).stop().slideDown(speed); 
+    $(this).children(subMenu).stop().slideDown(speed);
   });
-    $(mainMenu).mouseleave(function(){
-   $(this).children(subMenu).stop().slideUp(speed); 
+  // PC GNB 구현 : depth1에 마우스가 떠나면 depth2가 슬라이드업
+  $(mainMenu).mouseleave(function(){
+    $(this).children(subMenu).stop().slideUp(speed);
   });
 
+  // 패밀리사이트 버튼을 클릭하면
+  $(fmBtn).click(function() {
+    $(body).addClass("fixed");
+    $(familySite).addClass("active");
+  });
 
   //메인메뉴를 클릭하면
   $(smMainMenu).click(function() {
@@ -48,27 +87,24 @@ $(document).ready(function(){
       $(this).parent().find(smSubMenu).slideToggle(300);
     }
   });
+  
   // 사이트맵 버튼을 클릭하면
-  $(smBtn).click(function(){
+  $(smBtn).click(function() {
     $(body).addClass("fixed");
     $(sitemap).addClass("active");
   });
-  // 패밀리사이트 버튼을 클릭하면
-  $(fmBtn).click(function(){
-    $(body).addClass("fixed");
-    $(familySite).addClass("active");
-  });
-    //닫기버튼 클릭
-  $(closeBtn).click(function(){
+
+  //닫기버튼 클릭
+  $(closeBtn).click(function() {
     $(body).removeClass("fixed");
     $(this).parent().removeClass("active");
   });
   
-  function rwd(){
+  function rwd() {
     viewportW = window.innerWidth;
-    viewportH = window.innerWidth;
+    viewportH = window.innerHeight;
     // console.log(viewportW, viewportH);
-    if(viewportW < 768){ //모바일 해상도라면
+    if(viewportW < 768){
       $(body).removeClass("tb pc").addClass("mo");
     } else if(viewportW >= 768 && viewportW < 1280 ){
       $(body).removeClass("mo pc").addClass("tb");
@@ -80,6 +116,5 @@ $(document).ready(function(){
   function smReset() {
     $(smSubMenu).attr("style", "");
   }
-
 
 });
