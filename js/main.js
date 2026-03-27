@@ -1,107 +1,135 @@
-$(function(){
+$(function () {
+  //변수
+  const body = $("body");
+  const gotoTop = $(".gototop");  
   const hd = "#hd-header"; // 헤더 변수
   let viewportH = window.innerHeight; // 화면 높이
   let scTop = $(window).scrollTop(); // 화면이 스크롤되는 양
-  // 각 섹션별 헤더디자인 구현 (다크모드)
-  // 1. each() 문법으로 완성
-  let sections = []; // 각 섹션별(.wh) 위치를 담을 배열
-  const updateSectionPos = () => {
-    sections = [];
-    $(".main-section.wh").each(function(){
-      sections.push({
-        top: $(this).offset().top,
-        bottom: $(this).offset().top + $(this).height()
-      });
-    });
-    // console.log(sections);
-  }
-  updateSectionPos();
-  $(window).on("resize", updateSectionPos);
-  $(window).on("scroll", () => {
-    scTop = $(window).scrollTop();
-    let isDark = false; // 배경이 어두운 영역이 맞는지 확인
-    // for(let i = 0; i < 3; i++){};
-    for(const section of sections){
-      if(scTop >= section.top && scTop < section.bottom){
-        isDark = true;
-        break;
-      }
-    };
-    if(isDark == true){
-      $(hd).addClass("dark-mode");
-    } else {
-      $(hd).removeClass("dark-mode");
-    }
+  let hdHeight = $(hd).height();
+
+
+  //푸터 복제
+  // let ftSection = "<section class='section fp-auto-height' id='main-ft'></section>"; 
+  let ftSection = "<section class=\"section fp-auto-height\" id=\"main-ft\"></section>"; //''넣기 싫으면 \"\" 안에 노드 넣어서 쓸 수 있음
+  let ftElement = $(".footer-container").clone();
+  let fullPageCreated = false; //풀페이지 만들어 졌는지 확인
+
+  normalFunction();
+  fullPageResize();
+  $(window).resize(function () {
+    fullPageResize();
+    normalFunction();
   });
 
+  function createdFullPage() { // 풀페이지가 없다면 풀페이지를 만들라는 문법(리사이즈 때문에 만듦)
+    if (!fullPageCreated) {
+      $("#hd-main").append(ftSection);
+      $("#main-ft").append(ftElement); // 풀페이지 만들어 지기 전에 먼저 시작되어야 함
+      $("#hd-main").fullpage({
+        //풀페이지 옵션 추가
+        licenseKey: null,
+        menu: "#fp-nav-hor",
+        anchors: ["Main", "Product", "Sustainability", "News", "Career", "Info"],
+        afterLoad: function (origin, destination, direction) {
+          let loadedSection = this;
+          // console.log(destination.index); //종착지의 번호를 찍어본 것
+          $("#pf-gnb-hor > a").removeClass("active"); // 모든 앵커의 스타일을 없애는 문법
+          $("#pf-gnb-hor").fadeIn(300);
 
+          if (destination.index == 0) {
+            $("#hd-header").addClass("dark-mode"); // 1인덱스를 갔다가 0 인덱스로 왔을때를 대비해서 작성
+            $("#pf-gnb-hor").removeClass("light");
+            $("#pf-gnb-hor > a").eq(0).addClass("active");
+          } else if (destination.index == 1) {
+            $("#hd-header").removeClass("dark-mode");
+            $("#pf-gnb-hor").addClass("light");
+            $("#pf-gnb-hor > a").eq(1).addClass("active");
+          } else if (destination.index == 2) {
+            $("#hd-header").addClass("dark-mode");
+            $("#pf-gnb-hor").removeClass("light");
+            $("#pf-gnb-hor > a").eq(2).addClass("active");
+          } else if (destination.index == 3) {
+            $("#hd-header").removeClass("dark-mode");
+            $("#pf-gnb-hor").addClass("light");
+            $("#pf-gnb-hor > a").eq(3).addClass("active");
+          } else if (destination.index == 4) {
+            $("#hd-header").addClass("dark-mode");
+            $("#pf-gnb-hor").removeClass("light");
+            $("#pf-gnb-hor > a").eq(4).addClass("active");
+          } else if (destination.index == 5) {
+            $("#pf-gnb-hor").fadout(300);
+          }
+        }
+      });
+      fullPageCreated = true;
+    }
+  }
 
-  // // 2. 최대최소 구간 좌표 구해서 조건문으로 완성
-  // let secMin = [];
-  // let secMax = [];
-  // const sec = $(".main-section");
-  // for(let i = 0; i < 5; i += 2 ){
-  //   secMin[i] = sec.eq(i).offset().top;
-  //   secMax[i] = sec.eq(i).offset().top + sec.eq(i).height();
-  // }
-  // //console.log(secMin, secMax);
-  // $(window).scroll(function(){
-  //   scTop = $(window).scrollTop();
-  //   if(scTop >= secMin[0] && scTop < secMax[0]){ //어두운 섹션을 보고 있을 때
-  //     $(hd).addClass("dark-mode");
-  //   } else if(scTop >= secMin[2] && scTop < secMax[2]) {
-  //     $(hd).addClass("dark-mode");
-  //   } else if(scTop >= secMin[4] && scTop < secMax[4]) {
-  //     $(hd).addClass("dark-mode");
-  //   } else {
-  //     $(hd).removeClass("dark-mode");
-  //   }
-  // });
+  function fullPageResize() {
+    if (!body.hasClass("mo")) {
+      createdFullPage();
+      $(".gototop").click(function(){
+        $.fn.fullpage.moveTo(1);
+      });        
+    } else {
+      $(".gototop").click(function(){
+        $("html, body").stop().animate({
+          scrollTop: 0
+        }, 600, "linear");
+      });
+      if (fullPageCreated){
+        $.fn.fullpage.destroy("all"); // 풀페이지 날리기
+        $("#pf-gnb-hor").fadout(300);
+        $("#main-ft").remove();
+        fullPageCreated = false;
+      }
+    }
+  }
 
-  // // 히어로 구현
-  // const visualBtn = ".visual-pagination button";
-  // const vSlide = ".v-slide";
-  // const vTxt = ".v-txt";
-  // let activeNum = 0;
-  // $(visualBtn).click(function(){
-  //   // 비주얼 페이지 버튼 초기화
-  //   $(visualBtn).removeClass("active");
-  //   $(this).addClass("active");
-  //   $(vTxt).removeClass("animate");
-  //   activeNum = $(this).data("index");
-  //   // 모든 슬라이드 초기화
-  //   $(vSlide).removeClass("active prev");
-  //   $(vSlide).each(function(){
-  //     const video = $(this).find("video").get(0);
-  //     video.pause();
-  //     video.currentTime = 0;
-  //     const slideIndex = $(this).data("index");
-  //     if(slideIndex < activeNum){
-  //       $(this).addClass("prev");
-  //     }
-  //   });
-
-  //   // 선택한 번호의 슬라이드 활성화
-  //   let currentSlide = $(vSlide).eq(activeNum);
-  //   currentSlide.addClass("active");
-
-  //   let txt = $(vSlide).eq(activeNum).find(vTxt);
-  //   setTimeout(() => {
-  //     txt.addClass("animate");
-  //   }, 500);
-
-  //   let video = currentSlide.find("video").get(0);
-  //   video.play();
-
-  //   //startTextAnimation(currentSlide);
-
-  //   // 텍스트 애니메이션
-  //   function startTextAnimation(vSlide) {
-  //     const text = $(vSlide).find(".v-txt");
-  //     text.removeClass("animate");
-  //     setTimeout(() => {
-  //       text.addClass("animate");
-  //     }, 500);
-  //   }
-  // }); //버튼 클릭했을 때
-}); //전체 제이쿼리
+  // 모바일에서만 실행
+  function normalFunction (){
+    $(window).scroll(function () {
+      if (body.hasClass("mo")) {
+        scTop = $(window).scrollTop(); //화면이 스크롤되는 양 업데이트
+        if (scTop > hdHeight) { // 화면에서 헤더가 보이지 않을 정도로 문서가 스크롤되면
+          $(hd).addClass("fixed");
+        } else {
+          $(hd).removeClass("fixed");
+        }
+      }
+    });    
+    if (body.hasClass("mo")) {
+      // 각 섹션별 헤더디자인 구현 (다크모드)
+      // 1. each() 문법으로 완성
+      let sections = []; // 각 섹션별(.wh) 위치를 담을 배열
+      const updateSectionPos = () => {
+        sections = [];
+        $(".main-section.wh").each(function(){
+          sections.push({
+            top: $(this).offset().top,
+            bottom: $(this).offset().top + $(this).height()
+          });
+        });
+        // console.log(sections);
+      }
+      updateSectionPos();
+      $(window).on("resize", updateSectionPos);
+      $(window).on("scroll", () => {
+        scTop = $(window).scrollTop();
+        let isDark = false; // 배경이 어두운 영역이 맞는지 확인
+        // for(let i = 0; i < 3; i++){};
+        for(const section of sections){
+          if(scTop >= section.top && scTop < section.bottom){
+            isDark = true;
+            break;
+          }
+        };
+        if(isDark == true){
+          $(hd).addClass("dark-mode");
+        } else {
+          $(hd).removeClass("dark-mode");
+        }
+      });
+    }
+  }
+}); // 전체 제이쿼리

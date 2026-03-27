@@ -1,14 +1,14 @@
 <svg width="162" height="46" viewBox="0 0 162 46" fill="none" xmlns="http://www.w3.org/2000/svg">
-<g clip-path="url(#clip0_2_92)">
-<mask id="mask0_2_92" style="mask-type:luminance" maskUnits="userSpaceOnUse" x="0" y="0" width="162" height="46">
+<g clip-path="url(#clip0_2_126)">
+<mask id="mask0_2_126" style="mask-type:luminance" maskUnits="userSpaceOnUse" x="0" y="0" width="162" height="46">
 <path d="M162 0H0V46H162V0Z" fill="white"/>
 </mask>
-<g mask="url(#mask0_2_92)">
+<g mask="url(#mask0_2_126)">
 <path d="M16.3847 0V9.39471H5.24698V0H0V24.079H5.24698V14.1002H16.3847V24.079H21.6317V0H16.3847Z" fill="white"/>
-<mask id="mask1_2_92" style="mask-type:luminance" maskUnits="userSpaceOnUse" x="0" y="0" width="162" height="46">
+<mask id="mask1_2_126" style="mask-type:luminance" maskUnits="userSpaceOnUse" x="0" y="0" width="162" height="46">
 <path d="M161.353 0H0V46H161.353V0Z" fill="white"/>
 </mask>
-<g mask="url(#mask1_2_92)">
+<g mask="url(#mask1_2_126)">
 <path d="M135.488 4.70547H145.258V11.6988H134.152V6.08466C134.168 5.80882 134.12 5.30582 134.345 5.01376C134.603 4.70547 135.005 4.72169 135.488 4.72169M130.096 1.36296C129.002 2.49877 128.953 4.15379 128.921 5.11111V24.0628H134.152V16.388H145.258V24.0628H150.505V0H134.184C132.639 0 131.174 0.243386 130.096 1.36296Z" fill="white"/>
 <path d="M93.0615 0H76.709V24.079H81.9399V4.70547H91.7578C92.2407 4.70547 92.6431 4.70547 92.8845 4.99753C93.1259 5.30582 93.0776 5.80882 93.0937 6.06843V24.0628H98.3246V5.12734C98.2924 4.17002 98.2441 2.49877 97.1497 1.37919C96.0552 0.259612 94.6067 0.0162257 93.0454 0.0162257" fill="white"/>
 <path d="M66.8427 17.9944C66.8105 18.2702 66.8749 18.757 66.6335 19.0653C66.3921 19.3735 65.9897 19.3573 65.5068 19.3573H55.6889V0H50.4419V24.0628H66.7944C68.3396 24.0628 69.7881 23.8194 70.8987 22.6836C71.9931 21.5478 72.0253 19.909 72.0736 18.9354V0H66.8427V17.9944Z" fill="white"/>
@@ -20,7 +20,7 @@
 </g>
 </g>
 <defs>
-<clipPath id="clip0_2_92">
+<clipPath id="clip0_2_126">
 <rect width="162" height="46" fill="white"/>
 </clipPath>
 </defs>

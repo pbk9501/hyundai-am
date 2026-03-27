@@ -4,16 +4,18 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>현대첨단소재</title>
+  <link rel="stylesheet" href="css/fullpage.min.css">
   <link rel="stylesheet" href="css/common.css">
   <link rel="stylesheet" href="css/common_rwd.css">
   <link rel="stylesheet" href="css/main.css">
   <script src="js/jquery-1.12.4.min.js"></script>
   <script src="js/jquery-ui.min.js"></script>
   <script src="js/lenis.min.js"></script>
+  <script src="js/fullpage.min.js"></script>
   <script src="js/common.js"></script>
   <script src="js/main.js"></script>
 </head>
-<body>
+<body class="main">
   <header id="hd-header" class="dark-mode">
     <div class="header-container wrap">
       <h1 class="logo">
@@ -86,9 +88,9 @@
       </div>
     </div>
   </header>
-
   <div id="hd-main">
-    <section class="main-section main-section-visual wh">
+
+    <section class="section main-section main-section-visual wh">
       <h2 class="sound-only">메인 비주얼</h2>
       <div class="main-container visual-container">
         <ol class="visual-slider">
@@ -134,62 +136,68 @@
         <div class="scroll">
           <div class="emblem"></div>
           <div class="mouse"></div>
-        </div>        
+        </div>
       </div>
     </section>
 
-    <section class="main-section main-section-product">
+    <section class="section main-section main-section-product">
       <h2 class="sound-only">제품</h2>
       <div class="main-container product-container wrap">
         <div class="product-overview">
           <p>현대첨단소재(주)는<br>엔지니어링 플라스틱 분야의<br>선도 기업을 목표로</p>
           <p>
-            2005년 8월 첫 컴파운딩 생산을 개시한 후 지속적으로<br>기술 차별화와 생산 공정 합리화를 위해 노력하고 있으며,<br>또한 다양한 자동차 부품 어플리케이션을 확보하여 고객을 확대하고 있습니다.
+            2005년 8월 첫 컴파운딩 생산을 개시한 후 지속적으로<br>
+            기술 차별화와 생산 공정 합리화를 위해 노력하고 있으며,<br>
+            또한 다양한 자동차 부품 어플리케이션을 확보하여 고객을 확대하고 있습니다.
           </p>
         </div>
         <dl class="product-contents">
           <div class="product-item product-item1">
-                <a href="#">
-                  <dt>소재별</dt>
-                  <dd>다양한 제품을 소재 특성별로 나누어 안내해 드립니다.
-                    <div class="btn-arrow btn-blue"><span class="sound-only">더보기</span></div>
-                  </dd>
-                </a>
+            <a href="#">
+              <dt>소재별</dt>
+              <dd>
+                다양한 제품을 소재 특성별로 나누어 안내해 드립니다.
+                <div class="btn-arrow btn-blue"><span class="sound-only">더보기</span></div>
+              </dd>
+            </a>
           </div>
           <div class="product-item product-item2">
-                <a href="#">
-                  <dt>소재별</dt>
-                  <dd>다양한 제품을 소재 특성별로 나누어 안내해 드립니다.
-                    <div class="btn-arrow btn-blue"><span class="sound-only">더보기</span></div>
-                  </dd>
-                </a>
+            <a href="#">
+              <dt>소재별</dt>
+              <dd>
+                다양한 제품을 소재 특성별로 나누어 안내해 드립니다.
+                <div class="btn-arrow btn-blue"><span class="sound-only">더보기</span></div>
+              </dd>
+            </a>
           </div>
           <div class="product-item product-item3">
-                <a href="#">
-                  <dt>소재별</dt>
-                  <dd>다양한 제품을 소재 특성별로 나누어 안내해 드립니다.
-                    <div class="btn-arrow btn-blue"><span class="sound-only">더보기</span></div>
-                  </dd>
-                </a>
-          </div> 
+            <a href="#">
+              <dt>소재별</dt>
+              <dd>
+                다양한 제품을 소재 특성별로 나누어 안내해 드립니다.
+                <div class="btn-arrow btn-blue"><span class="sound-only">더보기</span></div>
+              </dd>
+            </a>
+          </div>
           <div class="product-item product-item4">
-                <a href="#">
-                  <dt>소재별</dt>
-                  <dd>다양한 제품을 소재 특성별로 나누어 안내해 드립니다.
-                    <div class="btn-arrow btn-blue"><span class="sound-only">더보기</span></div>
-                  </dd>
-                </a>
-          </div>                           
+            <a href="#">
+              <dt>소재별</dt>
+              <dd>
+                다양한 제품을 소재 특성별로 나누어 안내해 드립니다.
+                <div class="btn-arrow btn-blue"><span class="sound-only">더보기</span></div>
+              </dd>
+            </a>
+          </div>
         </dl>
       </div>
     </section>
 
-    <section class="main-section main-section-esg wh">
+    <section class="section main-section main-section-esg wh">
       <h2 class="sound-only">지속가능경영</h2>
       <div class="main-container esg-container wrap">
         <div class="h3-group">
           <h3>Sustainability</h3>
-          <div class="h3-desc">현대첨단소재는 환경경영, 투명경영, 윤리경영을 실천하며, 최고의 기업가치 창출을 통해 고객 및 주주 그리고 사회와 함께 꿈과 미래를 공유하여 세계를 이끌어가는 First Class 기업이 될 것을 약속드립니다</div>
+          <div class="h3-desc">현대첨단소재는 환경경영, 투명경영, 윤리경영을 실천하며, 최고의 기업가치 창출을 통해 고객 및 주주 그리고 사회와 함께 꿈과 미래를 공유하여 세계를 이끌어가는 First Class 기업이 될 것을 약속드립니다.</div>
         </div>
         <ul class="esg-contents">
           <li class="esg-item esg-item1">
@@ -221,14 +229,14 @@
               <span>온라인 신고</span>
               <div class="btn-arrow btn-wh"><span class="sound-only">자세히보기</span></div>
             </a>
-          </li>          
+          </li>
         </ul>
       </div>
     </section>
-    
-    <section class="main-section main-section-news">
+
+    <section class="section main-section main-section-news">
       <h2 class="sound-only">뉴스</h2>
-      <div class="main-container news-container wrap">  
+      <div class="main-container news-container wrap">
         <div class="h3-group">
           <h3>News</h3>
           <div class="h3-desc">지구를 지키는 가벼운 한 걸음, 현대첨단소재가 만들어 갑니다.</div>
@@ -242,25 +250,25 @@
           <div class="news-slider">
             <div class="news-slide">
               <span class="img"><img src="images/sustainBg.jpg" alt=""></span>
-              <span class="subject">1.현대첨단소재, 공식 홈페이지 전면 리뉴얼 오픈</span>
-              <span class="date">2025.07.21</span>            
+              <span class="subject">1. 현대첨단소재, 공식 홈페이지 전면 리뉴얼 오픈</span>
+              <span class="date">2025.07.2</span>
             </div>
             <div class="news-slide">
               <span class="img"><img src="images/sustainBg.jpg" alt=""></span>
               <span class="subject">2.현대첨단소재, 공식 홈페이지 전면 리뉴얼 오픈</span>
-              <span class="date">2025.07.21</span>            
+              <span class="date">2025.07.2</span>
             </div>
             <div class="news-slide">
               <span class="img"><img src="images/news1.jpg" alt=""></span>
-              <span class="subject">3.현대첨단소재, 공식 홈페이지 전면 리뉴얼 오픈</span>
-              <span class="date">2025.07.21</span>            
-            </div>                    
+              <span class="subject">3. 현대첨단소재, 공식 홈페이지 전면 리뉴얼 오픈</span>
+              <span class="date">2025.07.2</span>
+            </div>
           </div>
         </div>
       </div>
     </section>
 
-    <section class="main-section main-section-cs wh">
+    <section class="section main-section main-section-cs wh fp-auto-height">
       <h2 class="sound-only">고객상담과 인재채용</h2>
       <div class="main-container cs-container">
         <div class="cs-item cs-center">
@@ -282,11 +290,12 @@
             <div class="h3-desc">현대첨단소재와 함께하실 인재를 모십니다.</div>
             <div class="btn-arrow btn-line"><span class="sound-only">더보기</span></div>
           </a>
-        </div>        
+        </div>
       </div>
     </section>
+
+
   </div>
-  
   <footer id="hd-footer">
     <div class="footer-container wrap">
       <div class="ft-wrap">
@@ -315,110 +324,73 @@
         <div class="ft-qr"><img src="images/qr_code.jpg" alt="QR코드 스캔"></div>
         <a href="#" class="gototop"><span class="sound-only">위로가기</span></a>
       </div>
-      <div class="copy">Copyright &copy; Hyundai Advanced Materials. All rights reserved.</div>
+      <div class="copy">Copyright &copy; Hyundai Advanced Materials.<br> All rights reserved.</div>
     </div>
   </footer>
-
-<!--모바일 전체메뉴-->
-    <nav class="sitemap whitebox">
-        <button class="close-btn icon-btn"><span class="sound-only">닫기</span></button>
-        <ol class="sm-mo-gnb">
-          <li class="sm-depth1">
-            <a href="#">COMPANY</a>
-            <ul class="sm-depth2">
-              <li><a href="#">회사소개</a></li>
-              <li><a href="#">연혁</a></li>
-              <li><a href="#">글로벌네트워크</a></li>
-              <li><a href="#">CEO 메세지</a></li>
-            </ul>
-          </li>
-          <li class="sm-depth1">
-            <a href="#">PRODUCT</a>
-            <ul class="sm-depth2">
-              <li><a href="#">소재별</a></li>
-              <li><a href="#">제품물성표</a></li>
-              <li><a href="#">Application</a></li>
-              <li><a href="#">CAE Support</a></li>
-              <li><a href="#">고객지원</a></li>
-            </ul>
-          </li>
-          <li class="sm-depth1">
-            <a href="#">LIBRARY</a>
-            <ul class="sm-depth2">
-              <li><a href="#">News</a></li>
-              <li><a href="#">회사소개서</a></li>
-            </ul>
-          </li>
-          <li class="sm-depth1">
-            <a href="#">CAREER</a>
-            <ul class="sm-depth2">
-              <li><a href="#">인재상</a></li>
-              <li><a href="#">인사제도</a></li>
-              <li><a href="#">복리후생</a></li>
-              <li><a href="#">채용안내</a></li>
-            </ul>
-          </li>
-          <li class="sm-depth1">
-            <a href="#">ESG</a>
-            <ul class="sm-depth2">
-              <li><a href="#">지속가능경영</a></li>
-              <li><a href="#">SHE 경영</a></li>
-              <li><a href="#">윤리준법경영</a></li>
-              <li><a href="#">사회공헌</a></li>
-              <li><a href="#">온라인 신고</a></li>
-            </ul>
-          </li>
-          <li class="sm-depth1 last">
-            <span class="sound-only">현대로고</span>
-          </li>
-        </ol>
-    </nav>
-
-  <div class="family-site whitebox">
+  
+  <nav class="sitemap whitebox">
     <button class="close-btn icon-btn"><span class="sound-only">닫기</span></button>
-    <ol class="fm-company">
-      <li class="fm-depth1">
-        <span>자동차·자동차부품</span>
-        <ul class="fm-depth2">
-          <li><a href="#">현대자동차</a></li>
-          <li><a href="#">기아자동차</a></li>
-          <li><a href="#">현대모비스</a></li>
-          <li><a href="#">현대위아</a></li>
-          <li><a href="#">현대케피코</a></li>
-          <li><a href="#">현대아이에이치엘</a></li>
-          <li><a href="#">현대파텍스</a></li>
-        </ul>
-      <li class="fm-depth1">
-        <span>건설</span>
-        <ul class="fm-depth2">
-          <li><a href="#">현대건설</a></li>
-          <li><a href="#">현대엔지니어링</a></li>
-          <li><a href="#">현대스틸산업</a></li>
-          <li><a href="#">현대도시개발</a></li>
-        </ul>
-      <li class="fm-depth1">
-        <span>철강</span>
-        <ul class="fm-depth2">
-          <li><a href="#">현대제철</a></li>
-          <li><a href="#">현대비앤지스틸</a></li>
-          <li><a href="#">현대종합특수강</a></li>
-        </ul>
-      <li class="fm-depth1">
-        <span>서비스</span>
-        <ul class="fm-depth2">
-          <li><a href="#">현대머티리얼</a></li>
-          <li><a href="#">현대글로비스</a></li>
-          <li><a href="#">현대로템</a></li>
-          <li><a href="#">이노션 월드와이드</a></li>
-          <li><a href="#">해비지호텔&리조트</a></li>
-          <li><a href="#">현대오토에버</a></li>
-          <li><a href="#">현대서산농장</a></li>
-          <li><a href="#">현대카드</a></li>
-          <li><a href="#">현대캐피탈</a></li>
-          <li><a href="#">푸본현대생명</a></li>
+    <ol class="sm-mo-gnb">
+      <li class="sm-depth1">
+        <a href="#">COMPANY</a>
+        <ul class="sm-depth2">
+          <li><a href="#">회사소개</a></li>
+          <li><a href="#">연혁</a></li>
+          <li><a href="#">글로벌네트워크</a></li>
+          <li><a href="#">CEO 메세지</a></li>
         </ul>
       </li>
+      <li class="sm-depth1">
+        <a href="#">PRODUCT</a>
+        <ul class="sm-depth2">
+          <li><a href="#">소재별</a></li>
+          <li><a href="#">제품물성표</a></li>
+          <li><a href="#">Application</a></li>
+          <li><a href="#">CAE Support</a></li>
+          <li><a href="#">고객지원</a></li>
+        </ul>
+      </li>
+      <li class="sm-depth1">
+        <a href="#">LIBRARY</a>
+        <ul class="sm-depth2">
+          <li><a href="#">News</a></li>
+          <li><a href="#">회사소개서</a></li>
+        </ul>
+      </li>
+      <li class="sm-depth1">
+        <a href="#">CAREER</a>
+        <ul class="sm-depth2">
+          <li><a href="#">인재상</a></li>
+          <li><a href="#">인사제도</a></li>
+          <li><a href="#">복리후생</a></li>
+          <li><a href="#">채용안내</a></li>
+        </ul>
+      </li>
+      <li class="sm-depth1">
+        <a href="#">ESG</a>
+        <ul class="sm-depth2">
+          <li><a href="#">지속가능경영</a></li>
+          <li><a href="#">SHE 경영</a></li>
+          <li><a href="#">윤리준법경영</a></li>
+          <li><a href="#">사회공헌</a></li>
+          <li><a href="#">온라인 신고</a></li>
+        </ul>
+      </li>
+      <li class="sm-depth1 last">
+        <span class="sound-only">현대로고</span>
+      </li>
     </ol>
+  </nav>
+  <div class="family-site whitebox">
+    <button class="close-btn icon-btn"><span class="sound-only">닫기</span></button>
+    패밀리사이트
   </div>
+  <nav id="pf-gnb-hor">
+    <a href="#Main" data-menuanchor="Main" class="active"><span class="label">Main</span></a>
+    <a href="#Product" data-menuanchor="Product"><span class="label">Product</span></a>
+    <a href="#Sustainability" data-menuanchor="Sustainability"><span class="label">Sustainability</span></a>
+    <a href="#News" data-menuanchor="News"><span class="label">News</span></a>
+    <a href="#Career" data-menuanchor="Career"><span class="label">Career</span></a>
+  </nav>
 </body>
 </html>

@@ -2,140 +2,131 @@
 /* 1. 웹폰트 연결 */
 @import url('webfonts.css');
 
-
 /* 변수 */
 :root {
-    --primary-color: #003B83;
-    --primary-face: 'Lexend', 'Pretendard Variable', sans-serif;
-    --primary-font-color: #111;
-    --lt-font-color: #999;
-    --primary-linear-grd: linear-gradient(155deg, var(--primary-color) 12%, #001835 70%);
-    --gray-mm: #666;
-    --gray-lt: #ddd;
-    --google-icon: 'Material Symbols Rounded';
-    --speed: 0.3s;
+  --primary-color: #003B83;
+  --primary-face: 'Lexend', 'Pretendard Variable', sans-serif;
+  --primary-font-color: #111;
+  --lt-font-color: #999;
+  --primary-linear-grd: linear-gradient(155deg, var(--primary-color) 12%, #001835 70%);
+  --google-icon: 'Material Symbols Rounded';
+  --speed: 0.3s;
 }
 
 /* 2. 초기화 */
-::selection {
-  background: var(--primary-color);
-  color: #fff
+::selection{
+  background: var(--primary-color); 
+  color:#fff;
 }
-* { /* 전체 선택자 */
+* {
   margin: 0;
   padding: 0;
-  box-sizing: border-box; /* border 경계까지 */
-} 
+  box-sizing: border-box;
+}
 *:after, *:before {
   box-sizing: border-box;
 }
 html {
-  /* 부드러운 스크롤 플러인(Lenis) 사용시 사용금지! */
+  /* 부드러운 스크롤 플러그인(Lenis) 사용시 사용금지 */
   /* scroll-behavior: smooth; */
   font-size: 10px;
 }
- body {
-    background-color: #fff;
-    font-family: var(--primary-face);
-    font-size: 1.7rem; /* 루트의 em / 만약 html 글자 크기가 10px이고 body 글자 크기가 1.6rem일 경우 => 10*1.6=16px */
-    color: var(--primary-font-color);
-    line-height: 1.6; /* 현재 글자크기 기준 */
-    word-break: keep-all;
-  }
-  body:after { /* 모달창 */
-    display: none;
-    position: fixed;
-    left: 0;
-    top: 0;
-    right: 0;
-    bottom: 0;
-    background-color: #000;
-    opacity: 0.9;
-    content: '';
-    z-index: 100;
-  }
-  body.fixed { /* 문서를 덮는 모달창(검은 화면)이 등장했을 때 아래쪽 문서의 내용이 스크롤 되면 안 됨 */
-    overflow: hidden;
-  }
-  body.fixed:after { /* 모달창 표시 */
-    display: block;
-  }
+body {
+  background-color: #fff;
+  font-family: var(--primary-face);
+  font-size: 1.7rem;
+  color: var(--primary-font-color);
+  line-height: 1.6;
+  word-break: keep-all;
+}
+body:after { /* 모달창 */
+  display: none;
+  position: fixed;
+  left: 0;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  background-color: #000;
+  opacity: 0.9;
+  content: '';
+  z-index: 100;
+}
+body.fixed { /* 문서를 덮는 모달창이 등장했을 때 아래쪽 문서의 내용이 스크롤 되면 안 됨 */
+  overflow: hidden;
+}
+body.fixed:after { /* 모달창 표시 */
+  display: block;
+}
 ol, ul {
   list-style-type: none; 
 }
 a {
   color: var(--primary-font-color);
-  text-decoration: none; 
+  text-decoration: none;
 }
 img, iframe, video {
-  vertical-align: middle; 
+  vertical-align: middle;
 }
-table { 
-  width: 100%; 
+table {
+  width: 100%;
   border-collapse: collapse;
-  border-spacing: 0; 
+  border-spacing: 0;
 }
 td, th {
   border: 1px solid #ddd;
-  border-width: 0 1px 1px 0;
+  border-width: 0px 1px 1px 0px
 }
 td:last-child, th:last-child {
   border-right-width: 0;
 }
-iframe { 
-  border: 0; 
-} 
+iframe {
+  border: 0;
+}
 input, button {
   border: 0;
   font-family: var(--primary-face);
   font-size: 1em;
   color: var(--primary-font-color);
   background-color: transparent;
-  vertical-align: middle; 
+  vertical-align: middle;
 }
 input:focus, button:focus {
   outline: 0;
 }
 
-/*3. 공용 클래스*/
+/* 3. 공용클래스 */
 .wrap { /* 사이트 공통 너비 */
-  max-width: 160rem; /* 1920px */
+  max-width: 160rem; /*1920*/
   margin: 0 auto;
   padding: 0 1.6rem;
 }
 .sound-only { 
-  position: absolute; /* 절대값 */
-  left: -9999em; /* 기본 글자 크기의 -9999em; / 시각적으로 안 보이게 왼쪽으로 보내는 것 */
+  position: absolute; 
+  left: -9999em;
 }
-.wh, .wh a { 
-  color: #fff;
+.wh, .wh a {
+  color: #fff;  
 }
-.bk, .bk a{
-  color: #000;
+.bk, .bk a {
+  color: #000;  
 }
 .primary-color, .primary-color a {
-    color: var(--primary-color);
+  color: var(--primary-color);
 }
 .primary-bg-color {
-    background-color: var(--primary-color);
-    color: #fff;
+  background-color: var(--primary-color);
+  color: #fff;
 }
 .pretendard {
-    font-family: 'Pretendard Variable', sans-serif;
+  font-family: 'Pretendard Variable', sans-serif;
 }
 .round-box {
-    margin: 48px 0;
-    padding: 16px;
-    border-radius: 20px;
-    background-color: #fff;
-    /*
-    box-shadow는 포토샵의 Drop Shadow와 비슷
-    (inset) x-off y-off blur color
-    inset을 맨앞에 추가하면 Inner Shadow
-    off는 offset의 의미, 떨어지는 간격
-    */
-    box-shadow: 0px 0px 12px rgba(0,0,0,0.1);
-  }
+  margin: 48px 0;
+  padding: 16px;
+  border-radius: 20px;
+  background-color: #fff;
+  box-shadow: 0 0 12px rgba(0,0,0,0.1);
+}
 .btn {
   display: flex;
   justify-content: center;
@@ -149,7 +140,7 @@ input:focus, button:focus {
   text-transform: capitalize; /* 앞글자만 대문자 처리 */
   background-color: var(--primary-color);
 }
- .icon-btn:before, .icon-btn:after {
+.icon-btn:before, .icon-btn:after {
   font-family: var(--google-icon);
 }
 .btn-arrow {
@@ -163,7 +154,7 @@ input:focus, button:focus {
 .btn-arrow:before {
   content: '\e315';
   font-family: var(--google-icon);
-} 
+}
 .btn-blue {
   background-color: var(--primary-color);
   color: #fff;
@@ -174,12 +165,12 @@ input:focus, button:focus {
 }
 .btn-bk {
   background-color: rgba(0,0,0,0.75);
-  color: #fff;  
+  color: #fff;
 }
 .btn-pause:before {
   content: '\f137';
   font-family: var(--google-icon);
-} 
+}
 .btn-small {
   width: 3.2rem;
   height: 3.2rem;
@@ -189,10 +180,9 @@ input:focus, button:focus {
   color: #fff;
 }
 
- 
 /* 4. 영역별 디자인 */
-/* 4.1 헤더 디자인 */ 
-#hd-header  {
+/* 4.1 헤더 */
+#hd-header {
   position: absolute;
   left: 0;
   top: 0;
@@ -217,22 +207,20 @@ input:focus, button:focus {
   width: 100%;
   padding: 0 0.8rem;
 }
-.logo  {
+.logo {
   width: 13rem;
 }
-.logo a  {
+.logo a {
   display: block;
   padding-top: 30%;
   background: url('../images/logo.svg') left center / contain no-repeat;
 }
-#hd-gnb { /* 전체메뉴 끌지 말지 결정 */
+#hd-gnb {
   display: none;
 }
-
 /* GNB */
 .hd-gnb {
   display: flex;
-
 }
 .depth1 {
   position: relative;
@@ -324,25 +312,23 @@ input:focus, button:focus {
 .lang-list a:hover {
   opacity: 1;
 }
-.sitemap-btn {
-}
+.sitemap-btn {}
 .sitemap-btn:before {
   display: flex;
   align-items: center;
   content: '\e5d2';
   font-family: var(--google-icon);
-  font-size: 2.4rem; 
+  font-size: 2.4rem;
 }
-
 
 /* 다크모드일 때 */
-#hd-header.dark-mode {
+#hd-header.dark-mode  {
   color: #fff;
 }
-#hd-header.dark-mode a, #hd-header.dark-mode button {
+#hd-header.dark-mode  a, #hd-header.dark-mode  button {
   color: #fff;
 }
-#hd-header.dark-mode .logo a {
+#hd-header.dark-mode  .logo a {
   background-image: url('../images/logoWh.svg');
 }
 
@@ -360,10 +346,14 @@ input:focus, button:focus {
   padding: 4.8rem 0;
   font-size: 1.5rem;
 }
-.footer-container {}
+#main-ft { /*풀페이지 적용된 메인화면의 복제된 푸터*/
+  padding: 4.8rem 0;
+  font-size: 1.5rem;
+}
+.footer-container {
+}
 .ft-wrap {
   position: relative;
-
 }
 .ft-info-wrap {
   display: flex;
@@ -442,7 +432,7 @@ input:focus, button:focus {
   height: 0.8rem;
   border: 0.2rem solid #fff;
   border-width: 0.2rem 0.2rem 0 0;
-  transform: translate(-50%, calc(-50% - 0.3rem)) rotate(-45deg);
+  transform: translate(-50%,calc(-50% - 0.3rem)) rotate(-45deg);
 }
 .gototop:after {
   content: '';
@@ -452,17 +442,18 @@ input:focus, button:focus {
   width: 0.2rem;
   height: 40%;
   background-color: #fff;
-  transform: translate(-50%, -50%);
+  transform: translate(-50%,-50%);
 }
 .copy {
   padding-top: 1.6rem;
   color: #999;
 }
 
+
 /* 전체메뉴(사이트맵), 모바일 GNB */
 .whitebox {
   position: fixed;
-  left: 50%;
+  left: 50%; 
   top: 50%;
   width: calc(100% - 4.8rem);
   height: calc(100% - 4.8rem);
@@ -478,7 +469,6 @@ input:focus, button:focus {
 .sitemap.active, .family-site.active {
   opacity: 1;
   transform: translate(-50%, -50%);
-
 }
 .close-btn {
   position: absolute;
@@ -506,7 +496,7 @@ input:focus, button:focus {
   line-height: 1;
 }
 .sm-depth2 {
-  display: none;  
+  display: none;
   padding: 1.2rem 0 0;
   font-size: 1.8rem;
   font-weight: 300;
@@ -519,14 +509,3 @@ input:focus, button:focus {
 .sm-depth2 a {
   color: var(--lt-font-color);
 }
-
-
-/* 패밀리사이트 */
-.family-site {}
-.fm-site {}
-.family-container {}
-.family-container dt {}
-.family-container dd {}
-.family-container ul {}
-.family-container li {}
-.family-container a {}
